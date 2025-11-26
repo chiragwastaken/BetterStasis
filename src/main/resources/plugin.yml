@@ -1,6 +1,6 @@
-name: PearlStasis
+name: BetterStasis
 version: '1.0.0'
-main: dev.xoperr.pearlstasis.PearlStasisPlugin
+main: dev.xoperr.betterstasis.BetterStasisPlugin
 api-version: '1.21'
-description: Pearl stasis chamber system for Paper servers
+description: Better stasis chamber system for Spigot and Paper servers
 author: xoperr

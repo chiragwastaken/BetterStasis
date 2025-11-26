@@ -6,12 +6,12 @@
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>dev.xoperr</groupId>
-    <artifactId>pearl-stasis</artifactId>
+    <artifactId>better-stasis</artifactId>
     <version>1.0.0</version>
     <packaging>jar</packaging>
 
-    <name>PearlStasis</name>
-    <description>Pearl stasis chamber system for Paper servers</description>
+    <name>BetterStasis</name>
+    <description>Better stasis chamber system for Spigot and Paper servers</description>
 
     <properties>
         <maven.compiler.source>21</maven.compiler.source>

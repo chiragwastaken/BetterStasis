@@ -1,15 +1,15 @@
-package dev.xoperr.pearlstasis;
+package dev.xoperr.betterstasis;
 
-import dev.xoperr.pearlstasis.listener.PlayerInteractListener;
+import dev.xoperr.betterstasis.listener.PlayerInteractListener;
 import org.bukkit.plugin.java.JavaPlugin;
 
 /**
- * Main plugin class for Pearl Stasis Chamber system.
+ * Main plugin class for Better Stasis Chamber system.
  * Allows players to bind ender pearls to fishing rods for later teleportation.
  */
-public class PearlStasisPlugin extends JavaPlugin {
+public class BetterStasisPlugin extends JavaPlugin {
 
-    private static PearlStasisPlugin instance;
+    private static BetterStasisPlugin instance;
 
     @Override
     public void onEnable() {
@@ -23,12 +23,12 @@ public class PearlStasisPlugin extends JavaPlugin {
             new PlayerInteractListener(this), this
         );
 
-        getLogger().info("Pearl Stasis plugin enabled!");
+        getLogger().info("Better Stasis plugin enabled!");
     }
 
     @Override
     public void onDisable() {
-        getLogger().info("Pearl Stasis plugin disabled!");
+        getLogger().info("Better Stasis plugin disabled!");
     }
 
     /**
@@ -36,7 +36,7 @@ public class PearlStasisPlugin extends JavaPlugin {
      *
      * @return The plugin instance
      */
-    public static PearlStasisPlugin getInstance() {
+    public static BetterStasisPlugin getInstance() {
         return instance;
     }
 }

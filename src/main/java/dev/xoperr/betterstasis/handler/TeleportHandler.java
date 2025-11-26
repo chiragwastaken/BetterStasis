@@ -1,8 +1,8 @@
-package dev.xoperr.pearlstasis.handler;
+package dev.xoperr.betterstasis.handler;
 
-import dev.xoperr.pearlstasis.PearlStasisPlugin;
-import dev.xoperr.pearlstasis.util.FeedbackUtil;
-import dev.xoperr.pearlstasis.util.PearlDataUtil;
+import dev.xoperr.betterstasis.BetterStasisPlugin;
+import dev.xoperr.betterstasis.util.FeedbackUtil;
+import dev.xoperr.betterstasis.util.PearlDataUtil;
 import org.bukkit.Location;
 import org.bukkit.Particle;
 import org.bukkit.Sound;
@@ -40,7 +40,7 @@ public class TeleportHandler {
 
         // Safety checks
         if (!isSafeLocation(destination)) {
-            boolean cancelIfUnsafe = PearlStasisPlugin.getInstance()
+            boolean cancelIfUnsafe = BetterStasisPlugin.getInstance()
                 .getConfig().getBoolean("settings.teleport.cancel-if-unsafe", true);
 
             if (cancelIfUnsafe) {
@@ -89,7 +89,7 @@ public class TeleportHandler {
      * @return true if the location is safe, false otherwise
      */
     private static boolean isSafeLocation(Location loc) {
-        boolean checkSafe = PearlStasisPlugin.getInstance()
+        boolean checkSafe = BetterStasisPlugin.getInstance()
             .getConfig().getBoolean("settings.teleport.check-safe-location", true);
 
         if (!checkSafe) {
@@ -106,7 +106,7 @@ public class TeleportHandler {
             return false;
         }
 
-        boolean preventSuffocation = PearlStasisPlugin.getInstance()
+        boolean preventSuffocation = BetterStasisPlugin.getInstance()
             .getConfig().getBoolean("settings.teleport.prevent-suffocation", true);
 
         if (preventSuffocation) {

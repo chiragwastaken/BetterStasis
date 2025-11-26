@@ -1,9 +1,9 @@
-package dev.xoperr.pearlstasis.listener;
+package dev.xoperr.betterstasis.listener;
 
-import dev.xoperr.pearlstasis.PearlStasisPlugin;
-import dev.xoperr.pearlstasis.handler.PearlBindingHandler;
-import dev.xoperr.pearlstasis.handler.TeleportHandler;
-import dev.xoperr.pearlstasis.util.PearlDataUtil;
+import dev.xoperr.betterstasis.BetterStasisPlugin;
+import dev.xoperr.betterstasis.handler.PearlBindingHandler;
+import dev.xoperr.betterstasis.handler.TeleportHandler;
+import dev.xoperr.betterstasis.util.PearlDataUtil;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -20,9 +20,9 @@ import org.bukkit.inventory.ItemStack;
  */
 public class PlayerInteractListener implements Listener {
 
-    private final PearlStasisPlugin plugin;
+    private final BetterStasisPlugin plugin;
 
-    public PlayerInteractListener(PearlStasisPlugin plugin) {
+    public PlayerInteractListener(BetterStasisPlugin plugin) {
         this.plugin = plugin;
     }
 

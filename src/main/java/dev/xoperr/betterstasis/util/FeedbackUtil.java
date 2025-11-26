@@ -1,8 +1,7 @@
-package dev.xoperr.pearlstasis.util;
+package dev.xoperr.betterstasis.util;
 
-import dev.xoperr.pearlstasis.PearlStasisPlugin;
-import net.kyori.adventure.text.Component;
-import net.kyori.adventure.text.format.NamedTextColor;
+import dev.xoperr.betterstasis.BetterStasisPlugin;
+import org.bukkit.ChatColor;
 import org.bukkit.Location;
 import org.bukkit.Particle;
 import org.bukkit.Sound;
@@ -18,17 +17,17 @@ public class FeedbackUtil {
      * Message types with associated colors.
      */
     public enum MessageType {
-        SUCCESS(NamedTextColor.GREEN),
-        ERROR(NamedTextColor.RED),
-        INFO(NamedTextColor.YELLOW);
+        SUCCESS(ChatColor.GREEN),
+        ERROR(ChatColor.RED),
+        INFO(ChatColor.YELLOW);
 
-        private final NamedTextColor color;
+        private final ChatColor color;
 
-        MessageType(NamedTextColor color) {
+        MessageType(ChatColor color) {
             this.color = color;
         }
 
-        public NamedTextColor getColor() {
+        public ChatColor getColor() {
             return color;
         }
     }
@@ -41,15 +40,13 @@ public class FeedbackUtil {
      * @param type The message type (determines color)
      */
     public static void sendMessage(Player player, String message, MessageType type) {
-        if (!PearlStasisPlugin.getInstance()
+        if (!BetterStasisPlugin.getInstance()
                 .getConfig().getBoolean("settings.feedback.messages", true)) {
             return;
         }
 
-        Component component = Component.text("[Pearl Stasis] ", NamedTextColor.DARK_PURPLE)
-            .append(Component.text(message, type.getColor()));
-
-        player.sendMessage(component);
+        String formattedMessage = ChatColor.DARK_PURPLE + "[Better Stasis] " + type.getColor() + message;
+        player.sendMessage(formattedMessage);
     }
 
     /**
@@ -61,7 +58,7 @@ public class FeedbackUtil {
      * @param pitch The pitch of the sound
      */
     public static void playSound(Player player, Sound sound, float volume, float pitch) {
-        if (!PearlStasisPlugin.getInstance()
+        if (!BetterStasisPlugin.getInstance()
                 .getConfig().getBoolean("settings.feedback.sounds", true)) {
             return;
         }
@@ -77,7 +74,7 @@ public class FeedbackUtil {
      * @param count The number of particles
      */
     public static void spawnParticles(Location location, Particle particle, int count) {
-        if (!PearlStasisPlugin.getInstance()
+        if (!BetterStasisPlugin.getInstance()
                 .getConfig().getBoolean("settings.feedback.particles", true)) {
             return;
         }

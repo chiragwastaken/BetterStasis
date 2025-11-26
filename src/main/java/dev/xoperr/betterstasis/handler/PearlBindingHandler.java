@@ -1,8 +1,8 @@
-package dev.xoperr.pearlstasis.handler;
+package dev.xoperr.betterstasis.handler;
 
-import dev.xoperr.pearlstasis.PearlStasisPlugin;
-import dev.xoperr.pearlstasis.util.FeedbackUtil;
-import dev.xoperr.pearlstasis.util.PearlDataUtil;
+import dev.xoperr.betterstasis.BetterStasisPlugin;
+import dev.xoperr.betterstasis.util.FeedbackUtil;
+import dev.xoperr.betterstasis.util.PearlDataUtil;
 import org.bukkit.Location;
 import org.bukkit.Particle;
 import org.bukkit.Sound;
@@ -38,9 +38,9 @@ public class PearlBindingHandler {
         }
 
         // Get search radius from config
-        double searchRadius = PearlStasisPlugin.getInstance()
+        double searchRadius = BetterStasisPlugin.getInstance()
             .getConfig().getDouble("settings.search-radius", 8.0);
-        double minDistance = PearlStasisPlugin.getInstance()
+        double minDistance = BetterStasisPlugin.getInstance()
             .getConfig().getDouble("settings.min-pearl-distance", 2.0);
 
         // Find nearby ender pearls

@@ -1,4 +1,4 @@
-# Pearl Stasis Fix
+# BetterStasis
 
 A Minecraft plugin for Paper 1.21+ that implements a pearl stasis chamber system.
 
@@ -13,7 +13,7 @@ A Minecraft plugin for Paper 1.21+ that implements a pearl stasis chamber system
 
 ## Installation
 
-1. Download `PearlStasis-1.0.0.jar` from [Releases](https://github.com/ItzJustNett/PearlStasisFix/releases)
+1. Download `BetterStasis-1.0.0.jar` from [Releases](https://modrinth.com/plugin/betterstasis)
 2. Place the jar in your server's `plugins/` folder
 3. Restart or reload your server
 4. Configure settings in `plugins/PearlStasis/config.yml` (optional)
@@ -58,8 +58,4 @@ settings:
 
 ## Support
 
-Report issues at: https://github.com/ItzJustNett/PearlStasisFix/issues
-
-## License
-
-Open source - feel free to modify and distribute.
+Report issues at: https://discord.gg/CUQdkPzGKb

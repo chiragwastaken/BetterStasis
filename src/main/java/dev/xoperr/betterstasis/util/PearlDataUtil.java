@@ -1,10 +1,8 @@
-package dev.xoperr.pearlstasis.util;
+package dev.xoperr.betterstasis.util;
 
-import dev.xoperr.pearlstasis.PearlStasisPlugin;
-import net.kyori.adventure.text.Component;
-import net.kyori.adventure.text.format.NamedTextColor;
-import net.kyori.adventure.text.format.TextDecoration;
+import dev.xoperr.betterstasis.BetterStasisPlugin;
 import org.bukkit.Bukkit;
+import org.bukkit.ChatColor;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
@@ -26,17 +24,17 @@ public class PearlDataUtil {
 
     // PDC keys for storing pearl location in fishing rod
     private static final NamespacedKey PEARL_X_KEY =
-        new NamespacedKey(PearlStasisPlugin.getInstance(), "pearl_x");
+        new NamespacedKey(BetterStasisPlugin.getInstance(), "pearl_x");
     private static final NamespacedKey PEARL_Y_KEY =
-        new NamespacedKey(PearlStasisPlugin.getInstance(), "pearl_y");
+        new NamespacedKey(BetterStasisPlugin.getInstance(), "pearl_y");
     private static final NamespacedKey PEARL_Z_KEY =
-        new NamespacedKey(PearlStasisPlugin.getInstance(), "pearl_z");
+        new NamespacedKey(BetterStasisPlugin.getInstance(), "pearl_z");
     private static final NamespacedKey PEARL_WORLD_KEY =
-        new NamespacedKey(PearlStasisPlugin.getInstance(), "pearl_world");
+        new NamespacedKey(BetterStasisPlugin.getInstance(), "pearl_world");
     private static final NamespacedKey PEARL_YAW_KEY =
-        new NamespacedKey(PearlStasisPlugin.getInstance(), "pearl_yaw");
+        new NamespacedKey(BetterStasisPlugin.getInstance(), "pearl_yaw");
     private static final NamespacedKey PEARL_PITCH_KEY =
-        new NamespacedKey(PearlStasisPlugin.getInstance(), "pearl_pitch");
+        new NamespacedKey(BetterStasisPlugin.getInstance(), "pearl_pitch");
 
     /**
      * Bind a pearl location to a fishing rod item.
@@ -64,14 +62,11 @@ public class PearlDataUtil {
         pdc.set(PEARL_PITCH_KEY, PersistentDataType.FLOAT, location.getPitch());
 
         // Update lore to show it's bound
-        List<Component> lore = new ArrayList<>();
-        lore.add(Component.text("Bound Pearl", NamedTextColor.LIGHT_PURPLE)
-            .decoration(TextDecoration.ITALIC, false));
-        lore.add(Component.text(String.format("X: %.1f Y: %.1f Z: %.1f",
-            location.getX(), location.getY(), location.getZ()),
-            NamedTextColor.GRAY)
-            .decoration(TextDecoration.ITALIC, false));
-        meta.lore(lore);
+        List<String> lore = new ArrayList<>();
+        lore.add(ChatColor.LIGHT_PURPLE + "Bound Pearl");
+        lore.add(ChatColor.GRAY + String.format("X: %.1f Y: %.1f Z: %.1f",
+            location.getX(), location.getY(), location.getZ()));
+        meta.setLore(lore);
 
         // Add enchantment glint for visual indicator
         meta.addEnchant(Enchantment.LUCK_OF_THE_SEA, 1, true);
@@ -150,7 +145,7 @@ public class PearlDataUtil {
         pdc.remove(PEARL_PITCH_KEY);
 
         // Remove lore and enchantment glint
-        meta.lore(null);
+        meta.setLore(null);
         meta.removeEnchant(Enchantment.LUCK_OF_THE_SEA);
         meta.removeItemFlags(ItemFlag.HIDE_ENCHANTS);
 
