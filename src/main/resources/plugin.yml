@@ -1,0 +1,6 @@
+name: PearlStasis
+version: '1.0.0'
+main: dev.xoperr.pearlstasis.PearlStasisPlugin
+api-version: '1.21'
+description: Pearl stasis chamber system for Paper servers
+author: xoperr

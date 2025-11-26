@@ -1,0 +1,18 @@
+settings:
+  # Maximum radius to search for ender pearls when binding
+  search-radius: 8.0
+
+  # Minimum distance from player to pearl (prevent instant pickup)
+  min-pearl-distance: 2.0
+
+  # Enable/disable visual and audio feedback
+  feedback:
+    particles: true
+    sounds: true
+    messages: true
+
+  # Teleportation safety checks
+  teleport:
+    check-safe-location: true
+    prevent-suffocation: true
+    cancel-if-unsafe: true
