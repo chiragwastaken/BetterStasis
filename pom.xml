@@ -7,7 +7,7 @@
 
     <groupId>dev.xoperr</groupId>
     <artifactId>better-stasis</artifactId>
-    <version>1.0.0</version>
+    <version>1.4.1</version>
     <packaging>jar</packaging>
 
     <name>BetterStasis</name>

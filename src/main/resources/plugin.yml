@@ -1,5 +1,5 @@
 name: BetterStasis
-version: '1.0.0'
+version: '1.4.1'
 main: dev.xoperr.betterstasis.BetterStasisPlugin
 api-version: '1.21'
 description: Better stasis chamber system for Spigot and Paper servers
