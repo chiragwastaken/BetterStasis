@@ -11,6 +11,8 @@ import org.bukkit.block.Block;
 import org.bukkit.entity.Player;
 import org.bukkit.event.player.PlayerTeleportEvent;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.meta.Damageable;
+import org.bukkit.inventory.meta.ItemMeta;
 
 /**
  * Handler for teleporting players to bound pearl locations.
@@ -20,7 +22,7 @@ public class TeleportHandler {
     /**
      * Handle the teleportation process.
      * Retrieves the bound location, validates it, teleports the player,
-     * and clears the binding.
+     * and optionally clears the binding.
      *
      * @param player The player to teleport
      * @param rod The fishing rod with the bound location
@@ -60,8 +62,36 @@ public class TeleportHandler {
             PlayerTeleportEvent.TeleportCause.ENDER_PEARL);
 
         if (success) {
-            // Clear the binding after successful teleport
-            PearlDataUtil.clearBinding(rod);
+            // Apply rod durability damage if enabled
+            boolean useDurability = BetterStasisPlugin.getInstance()
+                .getConfig().getBoolean("settings.rod-appearance.use-durability", false);
+
+            if (useDurability) {
+                ItemMeta meta = rod.getItemMeta();
+                if (meta instanceof Damageable) {
+                    Damageable damageable = (Damageable) meta;
+                    int currentDamage = damageable.getDamage();
+                    damageable.setDamage(currentDamage + 1);
+                    rod.setItemMeta(meta);
+
+                    // Check if rod broke
+                    if (damageable.getDamage() >= rod.getType().getMaxDurability()) {
+                        rod.setAmount(0); // Remove the rod from inventory
+                        FeedbackUtil.sendMessage(player,
+                            "Your fishing rod broke!",
+                            FeedbackUtil.MessageType.ERROR);
+                        FeedbackUtil.playSound(player, Sound.ENTITY_ITEM_BREAK, 1.0f, 1.0f);
+                    }
+                }
+            }
+
+            // Check if binding should be cleared
+            boolean clearAfterTeleport = BetterStasisPlugin.getInstance()
+                .getConfig().getBoolean("settings.player-binding.clear-after-teleport", true);
+
+            if (clearAfterTeleport) {
+                PearlDataUtil.clearBinding(rod);
+            }
 
             // Provide feedback
             FeedbackUtil.sendMessage(player,

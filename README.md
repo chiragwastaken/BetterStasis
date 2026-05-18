@@ -22,11 +22,13 @@ A Minecraft plugin for Paper 1.21+ that implements a pearl stasis chamber system
 
 1. **Throw an ender pearl** somewhere you want to teleport to later
 2. **Shift + Right-Click** with a fishing rod to bind the pearl
-   - The rod will glow and show coordinates in the lore
+   - By default, the rod looks completely vanilla (no visible information)
+   - Set `show-information: true` in config to see coordinates and enchant glow
    - The pearl entity will disappear
 3. **Right-Click (reel)** the bound rod anytime to teleport to that location
-   - The binding is cleared after teleporting
-   - The rod can be bound to a new pearl
+   - By default, the binding persists for multiple uses
+   - Set `clear-after-teleport: true` in config to clear binding after each use
+   - Set `use-durability: true` in config to make the rod take damage
 
 ## Configuration
 
@@ -41,6 +43,13 @@ settings:
     particles: true           # Show particle effects
     sounds: true              # Play sound effects
     messages: true            # Send chat messages
+
+  rod-appearance:
+    show-information: false   # Show coordinates and glow on bound rods
+    use-durability: false     # Enable rod durability damage when teleporting
+
+  player-binding:
+    clear-after-teleport: true    # Clear binding after each use
 
   teleport:
     check-safe-location: true      # Verify destination is safe

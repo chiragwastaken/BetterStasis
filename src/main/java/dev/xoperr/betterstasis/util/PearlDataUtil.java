@@ -61,16 +61,22 @@ public class PearlDataUtil {
         pdc.set(PEARL_YAW_KEY, PersistentDataType.FLOAT, location.getYaw());
         pdc.set(PEARL_PITCH_KEY, PersistentDataType.FLOAT, location.getPitch());
 
-        // Update lore to show it's bound
-        List<String> lore = new ArrayList<>();
-        lore.add(ChatColor.LIGHT_PURPLE + "Bound Pearl");
-        lore.add(ChatColor.GRAY + String.format("X: %.1f Y: %.1f Z: %.1f",
-            location.getX(), location.getY(), location.getZ()));
-        meta.setLore(lore);
+        // Check if rod information should be displayed
+        boolean showInfo = BetterStasisPlugin.getInstance()
+            .getConfig().getBoolean("settings.rod-appearance.show-information", true);
 
-        // Add enchantment glint for visual indicator
-        meta.addEnchant(Enchantment.LUCK_OF_THE_SEA, 1, true);
-        meta.addItemFlags(ItemFlag.HIDE_ENCHANTS);
+        if (showInfo) {
+            // Update lore to show it's bound
+            List<String> lore = new ArrayList<>();
+            lore.add(ChatColor.LIGHT_PURPLE + "Bound Pearl");
+            lore.add(ChatColor.GRAY + String.format("X: %.1f Y: %.1f Z: %.1f",
+                location.getX(), location.getY(), location.getZ()));
+            meta.setLore(lore);
+
+            // Add enchantment glint for visual indicator
+            meta.addEnchant(Enchantment.LUCK_OF_THE_SEA, 1, true);
+            meta.addItemFlags(ItemFlag.HIDE_ENCHANTS);
+        }
 
         rod.setItemMeta(meta);
     }
@@ -144,10 +150,16 @@ public class PearlDataUtil {
         pdc.remove(PEARL_YAW_KEY);
         pdc.remove(PEARL_PITCH_KEY);
 
-        // Remove lore and enchantment glint
-        meta.setLore(null);
-        meta.removeEnchant(Enchantment.LUCK_OF_THE_SEA);
-        meta.removeItemFlags(ItemFlag.HIDE_ENCHANTS);
+        // Check if rod information was displayed and should be removed
+        boolean showInfo = BetterStasisPlugin.getInstance()
+            .getConfig().getBoolean("settings.rod-appearance.show-information", true);
+
+        if (showInfo) {
+            // Remove lore and enchantment glint
+            meta.setLore(null);
+            meta.removeEnchant(Enchantment.LUCK_OF_THE_SEA);
+            meta.removeItemFlags(ItemFlag.HIDE_ENCHANTS);
+        }
 
         rod.setItemMeta(meta);
     }

@@ -11,6 +11,16 @@ settings:
     sounds: true
     messages: true
 
+  # Rod appearance settings
+  rod-appearance:
+    # When enabled, bound rods show coordinates, lore, and enchantment glint
+    # When disabled, bound rods look like vanilla rods (no visible information)
+    show-information: false
+
+    # When enabled, the fishing rod takes durability damage when teleporting
+    # When disabled, the rod does not take damage (vanilla stasis behavior)
+    use-durability: false
+
   # Teleportation safety checks
   teleport:
     check-safe-location: true
