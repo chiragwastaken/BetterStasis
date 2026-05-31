@@ -28,6 +28,15 @@ public class TeleportHandler {
      * @param rod The fishing rod with the bound location
      */
     public static void handleTeleport(Player player, ItemStack rod) {
+        // Check permission to use this rod
+        if (!PearlDataUtil.canUseRod(rod, player.getUniqueId())) {
+            FeedbackUtil.sendMessage(player,
+                "You don't have permission to use this rod!",
+                FeedbackUtil.MessageType.ERROR);
+            FeedbackUtil.playSound(player, Sound.ENTITY_ENDERMAN_TELEPORT, 0.5f, 0.5f);
+            return;
+        }
+
         // Get bound location
         Location destination = PearlDataUtil.getBoundLocation(rod);
 
@@ -56,6 +65,14 @@ public class TeleportHandler {
 
         // Store original location for particle effects
         Location originalLoc = player.getLocation().clone();
+
+        // Charge for teleport if economy is enabled
+        if (EconomyHandler.isEconomyEnabled()) {
+            if (!EconomyHandler.chargeTeleport(player, originalLoc, destination)) {
+                FeedbackUtil.playSound(player, Sound.ENTITY_ENDERMAN_TELEPORT, 0.5f, 0.5f);
+                return;
+            }
+        }
 
         // Perform teleport
         boolean success = player.teleport(destination,
@@ -105,6 +122,12 @@ public class TeleportHandler {
             // No damage applied (per user preference)
 
         } else {
+            // Refund on failed teleport
+            if (EconomyHandler.isEconomyEnabled()) {
+                double cost = EconomyHandler.calculateTeleportCost(originalLoc, destination);
+                EconomyHandler.refundTeleport(player, cost);
+            }
+
             FeedbackUtil.sendMessage(player,
                 "Teleport failed! Try again.",
                 FeedbackUtil.MessageType.ERROR);

@@ -37,6 +37,14 @@ public class PearlBindingHandler {
             return;
         }
 
+        // Charge for binding if economy is enabled
+        if (EconomyHandler.isEconomyEnabled()) {
+            if (!EconomyHandler.chargeBinding(player)) {
+                FeedbackUtil.playSound(player, Sound.ENTITY_ENDERMAN_TELEPORT, 0.5f, 0.5f);
+                return;
+            }
+        }
+
         // Get search radius from config
         double searchRadius = BetterStasisPlugin.getInstance()
             .getConfig().getDouble("settings.search-radius", 8.0);
@@ -101,7 +109,7 @@ public class PearlBindingHandler {
         }
 
         // Bind the pearl location to the rod
-        PearlDataUtil.bindPearlLocation(rod, pearlLocation);
+        PearlDataUtil.bindPearlLocation(rod, pearlLocation, player.getUniqueId());
 
         // Remove the pearl entity from the world
         closestPearl.remove();

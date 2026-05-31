@@ -26,3 +26,32 @@ settings:
     check-safe-location: true
     prevent-suffocation: true
     cancel-if-unsafe: true
+
+  # Player binding settings
+  player-binding:
+    # Clear rod binding after successful teleport
+    clear-after-teleport: true
+
+  # Pearl sharing settings
+  pearl-sharing:
+    # Maximum number of players a rod owner can share with
+    max-shared-players: 5
+
+# Economy integration settings (requires Vault)
+economy:
+  # Enable economy features
+  enabled: false
+
+  # Teleport costs
+  teleport:
+    # Base cost for any teleport
+    base-cost: 10.0
+    # Additional cost per block of distance
+    cost-per-block: 0.5
+    # Maximum cost cap
+    max-cost: 1000.0
+
+  # Binding costs
+  binding:
+    # Cost to bind a pearl to a rod
+    cost: 5.0

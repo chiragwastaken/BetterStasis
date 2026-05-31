@@ -1,5 +1,8 @@
 package dev.xoperr.betterstasis;
 
+import dev.xoperr.betterstasis.command.PearlShareCommand;
+import dev.xoperr.betterstasis.command.PearlToggleCommand;
+import dev.xoperr.betterstasis.handler.EconomyHandler;
 import dev.xoperr.betterstasis.listener.PlayerInteractListener;
 import org.bukkit.plugin.java.JavaPlugin;
 
@@ -18,10 +21,23 @@ public class BetterStasisPlugin extends JavaPlugin {
         // Save default configuration
         saveDefaultConfig();
 
+        // Setup economy integration
+        EconomyHandler.setupEconomy();
+
         // Register event listeners
         getServer().getPluginManager().registerEvents(
             new PlayerInteractListener(this), this
         );
+
+        // Register commands
+        PearlShareCommand shareCommand = new PearlShareCommand();
+        getCommand("pearlshare").setExecutor(shareCommand);
+        getCommand("pearlshare").setTabCompleter(shareCommand);
+        getCommand("pearlunshare").setExecutor(shareCommand);
+        getCommand("pearlunshare").setTabCompleter(shareCommand);
+        getCommand("pearlshared").setExecutor(shareCommand);
+        getCommand("pearlshared").setTabCompleter(shareCommand);
+        getCommand("pearltoggle").setExecutor(new PearlToggleCommand());
 
         getLogger().info("Better Stasis plugin enabled!");
     }
