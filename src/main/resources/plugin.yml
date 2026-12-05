@@ -1,8 +1,8 @@
 name: BetterStasis
-version: '1.4.1'
+version: '1.6.0'
 main: dev.xoperr.betterstasis.BetterStasisPlugin
 api-version: '1.21'
-description: Better stasis chamber system for Spigot and Paper servers
+description: Better stasis chamber system (ender pearl + totem chambers) for Spigot and Paper servers
 author: xoperr
 softdepend: [Vault]
 
@@ -30,4 +30,7 @@ permissions:
     default: true
   betterstasis.toggle:
     description: Allows toggling visibility of rod binding information
+    default: true
+  betterstasis.totem:
+    description: Allows binding totems to totem chambers and using bound totems
     default: true

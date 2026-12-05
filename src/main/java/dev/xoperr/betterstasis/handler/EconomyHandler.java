@@ -178,4 +178,39 @@ public class EconomyHandler {
 
         return true;
     }
+
+    /**
+     * Charge a player for binding a totem to a totem chamber.
+     * Uses {@code economy.totem-binding.cost} when set, falling back to the
+     * pearl {@code economy.binding.cost}.
+     *
+     * @param player The player binding the totem
+     * @return true if successfully charged, false if insufficient funds
+     */
+    public static boolean chargeTotemBinding(Player player) {
+        if (!isEconomyEnabled()) {
+            return true;
+        }
+
+        var config = BetterStasisPlugin.getInstance().getConfig();
+        double fallback = config.getDouble("economy.binding.cost", 5.0);
+        double cost = config.getDouble("economy.totem-binding.cost", fallback);
+
+        if (!economy.has(player, cost)) {
+            FeedbackUtil.sendMessage(player,
+                String.format("Insufficient funds! Need %s%.2f to bind totem",
+                    economy.currencyNamePlural(), cost),
+                FeedbackUtil.MessageType.ERROR);
+            return false;
+        }
+
+        economy.withdrawPlayer(player, cost);
+
+        FeedbackUtil.sendMessage(player,
+            String.format("Charged %s%.2f for totem binding",
+                economy.currencyNamePlural(), cost),
+            FeedbackUtil.MessageType.INFO);
+
+        return true;
+    }
 }

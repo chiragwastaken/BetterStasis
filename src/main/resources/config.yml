@@ -32,6 +32,21 @@ settings:
     # Clear rod binding after successful teleport
     clear-after-teleport: true
 
+  # Totem chamber settings
+  # Bind a Totem of Undying to a chamber (Shift + Right-Click with the totem,
+  # aiming at the chamber block or standing at the chamber). If that exact
+  # totem pops while in its owner's hand, the owner teleports to the chamber.
+  # Dropping the totem, or another player picking it up, removes the binding.
+  totem-chamber:
+    enabled: true
+
+    # Max distance (blocks) to find the chamber block when aiming at it
+    search-radius: 8.0
+
+    # When enabled, bound totems show chamber coordinates and enchantment glint
+    # When disabled, bound totems look like vanilla totems (no visible information)
+    show-information: false
+
   # Pearl sharing settings
   pearl-sharing:
     # Maximum number of players a rod owner can share with
@@ -54,4 +69,10 @@ economy:
   # Binding costs
   binding:
     # Cost to bind a pearl to a rod
+    cost: 5.0
+
+  # Totem binding costs
+  totem-binding:
+    # Cost to bind a totem to a totem chamber
+    # (falls back to binding.cost when absent)
     cost: 5.0

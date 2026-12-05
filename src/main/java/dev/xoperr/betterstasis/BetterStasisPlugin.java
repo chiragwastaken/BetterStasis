@@ -4,11 +4,13 @@ import dev.xoperr.betterstasis.command.PearlShareCommand;
 import dev.xoperr.betterstasis.command.PearlToggleCommand;
 import dev.xoperr.betterstasis.handler.EconomyHandler;
 import dev.xoperr.betterstasis.listener.PlayerInteractListener;
+import dev.xoperr.betterstasis.listener.TotemChamberListener;
 import org.bukkit.plugin.java.JavaPlugin;
 
 /**
  * Main plugin class for Better Stasis Chamber system.
- * Allows players to bind ender pearls to fishing rods for later teleportation.
+ * Allows players to bind ender pearls to fishing rods for later teleportation,
+ * and totems to totem chambers so a popped totem teleports its owner there.
  */
 public class BetterStasisPlugin extends JavaPlugin {
 
@@ -27,6 +29,9 @@ public class BetterStasisPlugin extends JavaPlugin {
         // Register event listeners
         getServer().getPluginManager().registerEvents(
             new PlayerInteractListener(this), this
+        );
+        getServer().getPluginManager().registerEvents(
+            new TotemChamberListener(this), this
         );
 
         // Register commands

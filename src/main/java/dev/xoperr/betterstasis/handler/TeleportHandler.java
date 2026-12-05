@@ -137,11 +137,12 @@ public class TeleportHandler {
 
     /**
      * Check if a location is safe for teleportation.
+     * Shared with the totem chamber teleport, which uses the same config checks.
      *
      * @param loc The location to check
      * @return true if the location is safe, false otherwise
      */
-    private static boolean isSafeLocation(Location loc) {
+    public static boolean isSafeLocation(Location loc) {
         boolean checkSafe = BetterStasisPlugin.getInstance()
             .getConfig().getBoolean("settings.teleport.check-safe-location", true);
 
