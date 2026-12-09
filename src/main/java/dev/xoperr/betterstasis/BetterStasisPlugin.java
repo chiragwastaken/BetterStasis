@@ -5,12 +5,15 @@ import dev.xoperr.betterstasis.command.PearlToggleCommand;
 import dev.xoperr.betterstasis.handler.EconomyHandler;
 import dev.xoperr.betterstasis.listener.PlayerInteractListener;
 import dev.xoperr.betterstasis.listener.TotemChamberListener;
+import dev.xoperr.betterstasis.util.AllowedPlayersUtil;
 import org.bukkit.plugin.java.JavaPlugin;
 
 /**
  * Main plugin class for Better Stasis Chamber system.
  * Allows players to bind ender pearls to fishing rods for later teleportation,
  * and totems to totem chambers so a popped totem teleports its owner there.
+ * Stasis use is restricted to the usernames in allowed-players.json
+ * (by default only "chiraggamer").
  */
 public class BetterStasisPlugin extends JavaPlugin {
 
@@ -22,6 +25,9 @@ public class BetterStasisPlugin extends JavaPlugin {
 
         // Save default configuration
         saveDefaultConfig();
+
+        // Load the username allowlist (allowed-players.json in the plugin folder)
+        AllowedPlayersUtil.init();
 
         // Setup economy integration
         EconomyHandler.setupEconomy();

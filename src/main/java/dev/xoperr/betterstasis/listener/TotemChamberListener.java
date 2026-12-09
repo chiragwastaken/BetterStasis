@@ -4,6 +4,7 @@ import dev.xoperr.betterstasis.BetterStasisPlugin;
 import dev.xoperr.betterstasis.handler.EconomyHandler;
 import dev.xoperr.betterstasis.handler.TeleportHandler;
 import dev.xoperr.betterstasis.handler.TotemBindingHandler;
+import dev.xoperr.betterstasis.util.AllowedPlayersUtil;
 import dev.xoperr.betterstasis.util.FeedbackUtil;
 import dev.xoperr.betterstasis.util.TotemDataUtil;
 import org.bukkit.Bukkit;
@@ -89,6 +90,12 @@ public class TotemChamberListener implements Listener {
             return;
         }
 
+        // Only allowed usernames may use stasis features (allowed-players.json).
+        // Everyone else keeps vanilla totem behaviour.
+        if (!AllowedPlayersUtil.isAllowed(player)) {
+            return;
+        }
+
         // Cancel the event so the click does not interact with the chamber block
         // (e.g. opening a chest used as part of the chamber)
         event.setCancelled(true);
@@ -108,6 +115,12 @@ public class TotemChamberListener implements Listener {
         }
 
         if (!isTotemChamberEnabled()) {
+            return;
+        }
+
+        // Only allowed usernames may use stasis features (allowed-players.json).
+        // The totem still pops normally (vanilla save); it just never teleports.
+        if (!AllowedPlayersUtil.isAllowed(player)) {
             return;
         }
 

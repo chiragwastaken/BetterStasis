@@ -1,4 +1,4 @@
-# Research notes - BetterStasis 1.6.0 (totem chambers)
+# Research notes - BetterStasis 1.7.0 (totem chambers + username allowlist)
 
 How the upstream project is doing, what versions exist, which documentation
 was used for each piece of logic, and how the result was tested. Researched
@@ -94,6 +94,12 @@ Design decisions worth noting:
 Fork: https://github.com/chiragwastaken/BetterStasis (forked from
 `ItzJustNett/BetterStasis` with GitHub CLI, account `chiragwastaken`).
 
+- `util/AllowedPlayersUtil.java` (new, 1.7.0) - username allowlist in
+  `plugins/BetterStasis/allowed-players.json`, seeded on first start from
+  `settings.allowed-players` (default only `chiraggamer`), auto-reloaded
+  when the file changes. Gates pearl binding/teleport, totem binding/pop
+  teleport, sharing (+ target), and `/pearltoggle`. Fail-closed; can be
+  disabled with `settings.allowed-players-enabled: false`.
 - `util/TotemDataUtil.java` (new) - PDC storage for totem chamber location +
   owner, mirroring `PearlDataUtil`; `clearBindingIfNotOwner`.
 - `handler/TotemBindingHandler.java` (new) - Shift+Right-Click binding:
@@ -127,6 +133,8 @@ Paper 1.21.11 build 132, Paper 26.1.2 build 74, Paper 26.3 build 273.
 | Same: drop the bound totem -> "Totem binding removed" message -> pick it back up -> fatal damage -> normal vanilla pop in place, **no** chamber teleport | Paper 1.21.11 | PASS |
 | Same: owner binds, drops it, **Bot2** picks it up, equips, teleports away, fatal damage -> **no** chamber teleport for Bot2 (and owner is not teleported) | Paper 1.21.11 | PASS |
 | Full bot suite above | Paper 26.1.2 (Java 25, mineflayer `26.1`) | PASS (all 3 phases) |
+| 1.7.0 allowlist: default seed file created with only `chiraggamer` (log line + file content verified) | Paper 1.21.11 and 26.3 | PASS |
+| 1.7.0 allowlist: Bot1/Bot2 listed in `allowed-players.json` pass phases A-C unchanged; **Bot3 (not listed)** Shift+Right-Clicks a totem at a chamber block and gets **no binding, no message, totem untouched** (phase D) | Paper 1.21.11 and 26.1.2 | PASS (all 4 phases) |
 
 Not tested end-to-end: 26.2/26.3 with a real client (mineflayer's data only
 goes to 26.1) - covered instead by the 26.3 load test + API-surface check.

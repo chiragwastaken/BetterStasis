@@ -3,6 +3,7 @@ package dev.xoperr.betterstasis.listener;
 import dev.xoperr.betterstasis.BetterStasisPlugin;
 import dev.xoperr.betterstasis.handler.PearlBindingHandler;
 import dev.xoperr.betterstasis.handler.TeleportHandler;
+import dev.xoperr.betterstasis.util.AllowedPlayersUtil;
 import dev.xoperr.betterstasis.util.PearlDataUtil;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
@@ -52,6 +53,12 @@ public class PlayerInteractListener implements Listener {
             return;
         }
 
+        // Only allowed usernames may use stasis features (allowed-players.json).
+        // Everyone else just fishes normally.
+        if (!AllowedPlayersUtil.isAllowed(player)) {
+            return;
+        }
+
         // Cancel the event to prevent normal fishing rod behavior
         event.setCancelled(true);
 
@@ -80,6 +87,11 @@ public class PlayerInteractListener implements Listener {
 
         // Only proceed if the rod has a bound pearl
         if (!PearlDataUtil.hasBoundPearl(rod)) {
+            return;
+        }
+
+        // Only allowed usernames may use stasis features (allowed-players.json)
+        if (!AllowedPlayersUtil.isAllowed(player)) {
             return;
         }
 

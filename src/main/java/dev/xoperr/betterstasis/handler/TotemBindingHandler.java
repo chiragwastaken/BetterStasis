@@ -1,6 +1,7 @@
 package dev.xoperr.betterstasis.handler;
 
 import dev.xoperr.betterstasis.BetterStasisPlugin;
+import dev.xoperr.betterstasis.util.AllowedPlayersUtil;
 import dev.xoperr.betterstasis.util.FeedbackUtil;
 import dev.xoperr.betterstasis.util.TotemDataUtil;
 import org.bukkit.Location;
@@ -30,6 +31,12 @@ public class TotemBindingHandler {
      * @param clickedBlock The block the player right-clicked, or null for air
      */
     public static void handleBinding(Player player, ItemStack totem, Block clickedBlock) {
+        // Only allowed usernames may use stasis features (allowed-players.json)
+        if (!AllowedPlayersUtil.isAllowed(player)) {
+            AllowedPlayersUtil.sendDenied(player);
+            return;
+        }
+
         // Check if totem is already bound
         if (TotemDataUtil.hasBoundTotem(totem)) {
             FeedbackUtil.sendMessage(player,

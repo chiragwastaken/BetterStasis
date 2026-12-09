@@ -1,6 +1,7 @@
 package dev.xoperr.betterstasis.handler;
 
 import dev.xoperr.betterstasis.BetterStasisPlugin;
+import dev.xoperr.betterstasis.util.AllowedPlayersUtil;
 import dev.xoperr.betterstasis.util.FeedbackUtil;
 import dev.xoperr.betterstasis.util.PearlDataUtil;
 import org.bukkit.Location;
@@ -28,6 +29,12 @@ public class PearlBindingHandler {
      * @param rod The fishing rod to bind to
      */
     public static void handleBinding(Player player, ItemStack rod) {
+        // Only allowed usernames may use stasis features (allowed-players.json)
+        if (!AllowedPlayersUtil.isAllowed(player)) {
+            AllowedPlayersUtil.sendDenied(player);
+            return;
+        }
+
         // Check if rod is already bound
         if (PearlDataUtil.hasBoundPearl(rod)) {
             FeedbackUtil.sendMessage(player,

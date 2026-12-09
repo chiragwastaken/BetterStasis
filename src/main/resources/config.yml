@@ -1,4 +1,19 @@
 settings:
+  # Username allowlist for ALL stasis features (pearl + totem chambers,
+  # sharing commands, /pearltoggle). Only players listed in
+  # plugins/BetterStasis/allowed-players.json can use stasis.
+  # By default that list contains only: chiraggamer
+  #
+  # To add/remove players, edit allowed-players.json (in the same folder as
+  # this config.yml) - changes there apply automatically, no restart needed:
+  #   { "allowedPlayers": ["chiraggamer", "AnotherPlayer"] }
+  #
+  # The list below is only used to seed allowed-players.json the first time
+  # the plugin runs. After that, allowed-players.json is the source of truth.
+  allowed-players-enabled: true
+  allowed-players:
+    - chiraggamer
+
   # Maximum radius to search for ender pearls when binding
   search-radius: 8.0
 

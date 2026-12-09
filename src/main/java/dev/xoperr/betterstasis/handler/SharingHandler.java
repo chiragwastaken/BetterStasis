@@ -1,6 +1,7 @@
 package dev.xoperr.betterstasis.handler;
 
 import dev.xoperr.betterstasis.BetterStasisPlugin;
+import dev.xoperr.betterstasis.util.AllowedPlayersUtil;
 import dev.xoperr.betterstasis.util.FeedbackUtil;
 import dev.xoperr.betterstasis.util.PearlDataUtil;
 import org.bukkit.Bukkit;
@@ -68,6 +69,15 @@ public class SharingHandler {
         if (target == null) {
             FeedbackUtil.sendMessage(owner,
                 "Player '" + targetName + "' not found!",
+                FeedbackUtil.MessageType.ERROR);
+            FeedbackUtil.playSound(owner, Sound.ENTITY_ENDERMAN_TELEPORT, 0.5f, 0.5f);
+            return;
+        }
+
+        // Only allowed usernames may use stasis features (allowed-players.json)
+        if (!AllowedPlayersUtil.isAllowed(target)) {
+            FeedbackUtil.sendMessage(owner,
+                "'" + targetName + "' is not on the stasis allowed-players list!",
                 FeedbackUtil.MessageType.ERROR);
             FeedbackUtil.playSound(owner, Sound.ENTITY_ENDERMAN_TELEPORT, 0.5f, 0.5f);
             return;

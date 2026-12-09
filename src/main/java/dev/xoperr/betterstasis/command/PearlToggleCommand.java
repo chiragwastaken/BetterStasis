@@ -1,5 +1,6 @@
 package dev.xoperr.betterstasis.command;
 
+import dev.xoperr.betterstasis.util.AllowedPlayersUtil;
 import dev.xoperr.betterstasis.util.FeedbackUtil;
 import dev.xoperr.betterstasis.util.PearlDataUtil;
 import org.bukkit.Material;
@@ -25,6 +26,12 @@ public class PearlToggleCommand implements CommandExecutor {
         }
 
         Player player = (Player) sender;
+
+        // Only allowed usernames may use stasis features (allowed-players.json)
+        if (!AllowedPlayersUtil.isAllowed(player)) {
+            AllowedPlayersUtil.sendDenied(player);
+            return true;
+        }
 
         // Check permission
         if (!player.hasPermission("betterstasis.toggle")) {

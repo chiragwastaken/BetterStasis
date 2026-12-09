@@ -1,6 +1,7 @@
 package dev.xoperr.betterstasis.command;
 
 import dev.xoperr.betterstasis.handler.SharingHandler;
+import dev.xoperr.betterstasis.util.AllowedPlayersUtil;
 import dev.xoperr.betterstasis.util.FeedbackUtil;
 import org.bukkit.Bukkit;
 import org.bukkit.Sound;
@@ -30,6 +31,12 @@ public class PearlShareCommand implements CommandExecutor, TabCompleter {
         }
 
         Player player = (Player) sender;
+
+        // Only allowed usernames may use stasis features (allowed-players.json)
+        if (!AllowedPlayersUtil.isAllowed(player)) {
+            AllowedPlayersUtil.sendDenied(player);
+            return true;
+        }
 
         // Check permission
         if (!player.hasPermission("betterstasis.share")) {

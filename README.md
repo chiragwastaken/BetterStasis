@@ -28,11 +28,37 @@ stasis chambers for ender pearls **and** totems of undying.
 - **Rod info toggle** - `/pearltoggle` shows/hides coordinates and glint on bound rods (permission `betterstasis.toggle`, default true)
 - **Optional Vault economy** - Charge for binding/teleporting when Vault is present and `economy.enabled: true`. Works without Vault.
 
+## Who can use stasis? (username allowlist)
+
+By default **only the player `chiraggamer`** can use any stasis feature
+(pearl binding/teleport, totem chambers, sharing, `/pearltoggle`). Everyone
+else keeps completely vanilla behaviour - rods fish normally, totems pop
+normally, nothing teleports.
+
+The list lives in **`plugins/BetterStasis/allowed-players.json`** (created on
+first start):
+
+```json
+{
+  "allowedPlayers": [
+    "chiraggamer"
+  ]
+}
+```
+
+- **Add a player:** add their username to the list, e.g.
+  `"allowedPlayers": ["chiraggamer", "AnotherPlayer"]`
+- **Remove a player:** delete their line from the list.
+- Changes apply **automatically** (the file is re-read when it changes) - no
+  restart needed. Matching is by username, case-insensitive.
+- `settings.allowed-players-enabled: false` in `config.yml` turns the
+  allowlist off entirely (escape hatch - everyone can use stasis again).
+
 ## Installation
 
-1. Download `BetterStasis-1.6.0.jar` from [Releases](https://github.com/chiragwastaken/BetterStasis/releases)
+1. Download `BetterStasis-1.7.0.jar` from [Releases](https://github.com/chiragwastaken/BetterStasis/releases)
 2. Place the jar in your server's `plugins/` folder
-3. Restart the server
+3. Restart the server (first start creates `allowed-players.json` with `chiraggamer`)
 4. Optional: edit `plugins/BetterStasis/config.yml` and restart (or use `/reload` - not recommended)
 
 ### Requirements & compatibility
@@ -44,7 +70,7 @@ difference:
 
 | Server | Java needed to run the server | Plugin jar |
 | --- | --- | --- |
-| Paper 1.21.0 - 1.21.11 | 21 | `BetterStasis-1.6.0.jar` |
+| Paper 1.21.0 - 1.21.11 | 21 | `BetterStasis-1.7.0.jar` |
 | Paper 26.1.x - 26.3.x | 25 | same jar (Java 21 bytecode runs on Java 25) |
 | Purpur (Paper fork) | as above | same jar |
 
@@ -85,7 +111,8 @@ Rules that remove (or never grant) the ability - exactly like a physical key:
 - **Move the chamber?** Drop the totem to unbind it, then Shift + Right-Click to bind it at the new chamber.
 
 Permissions: `betterstasis.totem` (default: true) controls both binding and
-the chamber teleport.
+the chamber teleport. On top of permissions, the username allowlist
+(above) decides who may use stasis features at all.
 
 ## Configuration
 
@@ -93,6 +120,10 @@ Edit `plugins/BetterStasis/config.yml`:
 
 ```yaml
 settings:
+  allowed-players-enabled: true   # Only usernames in allowed-players.json may use stasis
+  allowed-players:                # Seeds allowed-players.json on first start only
+    - chiraggamer
+
   search-radius: 8.0          # Pearl binding search radius
   min-pearl-distance: 2.0     # Min distance to a pearl when binding
 
@@ -133,7 +164,7 @@ included wrapper:
 mvnw.cmd clean package
 ```
 
-Output: `target/BetterStasis-1.6.0.jar`. GitHub Actions also builds it on
+Output: `target/BetterStasis-1.7.0.jar`. GitHub Actions also builds it on
 every push to `main` and on tags.
 
 ## Technical Details
